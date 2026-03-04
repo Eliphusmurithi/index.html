@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Details Form</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    label { display: block; margin-top: 10px; }
+    input, select { padding: 8px; width: 100%; max-width: 300px; margin-top: 5px; }
+    button { margin-top: 15px; padding: 10px 20px; }
+    #formSection { display: none; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <h2>Student Details Submission</h2>
+
+  <label>Select Your Group:</label>
+  <select id="groupSelector" onchange="showFormSection()">
+    <option value="">--Select Group--</option>
+    <option value="Phy/Comp A">Phy/Comp A</option>
+    <option value="Phy/Comp B">Phy/Comp B</option>
+    <option value="Math/Comp A">Math/Comp A</option>
+    <option value="Math/Comp B">Math/Comp B</option>
+    <option value="Geo/Comp A">Geo/Comp A</option>
+    <option value="Geo/Comp B">Geo/Comp B</option>
+    <option value="P. E/Comp A">P. E/Comp A</option>
+    <option value="P. E/Comp B">P. E/Comp B</option>
+    <option value="Kisw/Comp">Kisw/Comp</option>
+    <option value="C. R. E/Comp">C. R. E/Comp</option>
+    <option value="Other/Comp">Other/Comp</option>
+  </select>
+
+  <div id="formSection">
+    <h3 id="groupTitle"></h3>
+    <label>Name: <input type="text" id="name" required></label>
+    <label>Reg. No: <input type="text" id="reg" required></label>
+    <label>Combinations: <input type="text" id="comb" required></label>
+    <button onclick="submitForm()">Submit</button>
+  </div>
+
+  <script>
+    function showFormSection() {
+      const group = document.getElementById('groupSelector').value;
+      const formDiv = document.getElementById('formSection');
+      if(group) {
+        formDiv.style.display = 'block';
+        document.getElementById('groupTitle').innerText = group + " Details";
+      } else {
+        formDiv.style.display = 'none';
+      }
+    }
+
+    function submitForm() {
+      const name = document.getElementById('name').value.trim();
+      const reg = document.getElementById('reg').value.trim();
+      const comb = document.getElementById('comb').value.trim();
+      const group = document.getElementById('groupSelector').value;
+
+      if(!name || !reg || !comb || !group) {
+        alert("Please fill all fields!");
+        return;
+      }
+
+      alert(`Details submitted!\nName: ${name}\nReg No: ${reg}\nCombinations: ${comb}\nGroup: ${group}`);
+
+      // Reset the form
+      document.getElementById('name').value = '';
+      document.getElementById('reg').value = '';
+      document.getElementById('comb').value = '';
+      document.getElementById('groupSelector').value = '';
+      document.getElementById('formSection').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
